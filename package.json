@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node_modules/vite/bin/vite.js build",
+    "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "vercel-build": "npm install && npm run build"
+    "vercel-build": "rm -rf node_modules && npm install && chmod -R 755 node_modules/.bin/* && npm run build"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -34,6 +34,7 @@
     "vite": "^5.3.4"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "18.x",
+    "npm": ">=9.0.0"
   }
 }
